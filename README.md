@@ -1,6 +1,6 @@
-# 실크 스물네 폭
+# 실크 스물일곱 폭
 
-스물네 가지 실크의 광택을 감상하는 웹앱입니다. https://jihye84.github.io/silk/
+스물일곱 가지 실크의 광택을 감상하는 웹앱입니다. https://jihye84.github.io/silk/
 
 - 휴대폰을 기울이면 천이 손에 쥔 것처럼 움직이며 윤기가 흐릅니다.
 - 손끝으로 쓸면 천이 끌려오며 주름이 잡히고, 놓으면 스르르 돌아옵니다.
@@ -19,7 +19,7 @@
 | 실측 참고 | 샤르뫼즈 | Irawan(2008) 연구를 옮긴 공개 코드(LuxCoreRender)의 silk charmeuse 값 |
 | 실측 참고 | 크레이프 드 신 | Sadeghi 외(2013)의 silk crêpe de Chine 값 |
 | 실측 참고 | 듀피오니 | 듀피오니 값이 없어 비슷한 실크 산퉁(silk shantung) 값을 빌림 |
-| 추정 | 나머지 21종 | 자료의 설명을 읽고 화면을 보며 눈으로 맞춤 |
+| 추정 | 나머지 24종 | 자료의 설명을 읽고 화면을 보며 눈으로 맞춤 |
 
 실측 참고 천도 논문의 모델을 그대로 돌린 것은 아닙니다. 실의 굽이와 날실·씨실 비율을 이 앱의 '반사 폭'으로 환산했고, 윤기의 세기와 색은 추정입니다.
 
@@ -29,10 +29,13 @@
 | 크레이프 드 신 | 0.73 | 0.44 | 0.75 |
 | 듀피오니(산퉁) | 0.66 | 0.32 | 0.33 |
 
+도비 실크: '도비'는 원래 작은 기하무늬를 짜는 방식의 이름이고, 국내 웨딩 업계에서는 얇고 윤기가 적은 드레스용 실크를 가리킵니다. 이 앱은 두 뜻을 함께 살렸습니다.
+
 ## 참고한 자료
 - P. Irawan(2008), *The Appearance of Woven Cloth*, Cornell University / LuxCoreRender `cloth.cpp`
 - I. Sadeghi 외(2013), *A Practical Microcylinder Appearance Model for Cloth Rendering*
 - 한국민족문화대백과사전: 갑사, 항라, 노방주, 단(緞), 양단, 사(紗)
+- 웨딩 소재: 아이웨딩 브런치 「실크 웨딩드레스로 다양한 느낌 내기」, The Silk Bible(미카도의 능직), Dobby (cloth) – Wikipedia
 - 한국복식사전(한국학중앙연구원 디지털인문학): 숙고사, 생고사, 공단
 - Florida Museum, Wild Silks / Mississippi Entomological Museum, Antheraea
 - 이광길·정다은(2015), 천잠 누에고치의 일반 성상
