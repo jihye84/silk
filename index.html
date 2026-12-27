@@ -549,8 +549,7 @@ function label(){const f=F[fi];$('num').textContent=fi+1;$('ko').textContent=f.k
  $('line').innerHTML=f.l.replace('\n','<br>');$('spec').textContent=f.s;{const k=f.m||0;$('src').className='src'+(k?' m':'');$('src').firstChild.textContent=NOTE[k][0].split(' · ')[0];$('src').setAttribute('aria-label','광택 값의 출처: '+NOTE[k][0]);}
  $('cols').innerHTML=f.c.map((c,i)=>`<button type="button" aria-label="${c[0]}" aria-pressed="${i===ci[fi]}"><i style="--c:${css(f,c)}"></i></button>`).join('');
  [...$('cols').children].forEach((b,i)=>b.onclick=()=>{if(i===ci[fi])return;const o={f,c:f.c[ci[fi]]};ci[fi]=i;change(o,false);hint(f.c[i][0]);});}
-function change(o,g){old=o;sweep=-.02;label();soft=[.7,.8,1.5,1.4,1.2,2.6][F[fi].d];grab=null;setRest(shape[F[fi].d].P,true);if(!reduce&&g)gust(.0028);else awake=1;
- try{history.replaceState(history.state,'','#s'+(fi+1));}catch(e){}}
+function change(o,g){old=o;sweep=-.02;label();soft=[.7,.8,1.5,1.4,1.2,2.6][F[fi].d];grab=null;setRest(shape[F[fi].d].P,true);if(!reduce&&g)gust(.0028);else awake=1;}
 function go(i){i=(i+F.length)%F.length;if(i===fi)return;const o={f:F[fi],c:F[fi].c[ci[fi]]};fi=i;change(o,true);}
 $('prev').onclick=()=>go(fi-1);$('next').onclick=()=>go(fi+1);
 $('light').onclick=()=>{li=(li+1)%4;$('light').textContent=LIGHTS[li].n;hint(LIGHTS[li].n+' 아래에서');};
@@ -563,13 +562,13 @@ gate.insertAdjacentHTML('beforeend',F.map((f,i)=>`<button type="button" data-k="
 const inGate=()=>gT===0;
 function openSilk(i,quick){fi=i;old=null;sweep=9;grab=null;zoom=zoomT=1;pan=[0,0];panT=[0,0];setZ(1);label();soft=[.7,.8,1.5,1.4,1.2,2.6][F[i].d];setRest(shape[F[i].d].P,false);awake=0;dl.fill(0);upload();
  gT=1;if(quick)ge=1;gate.classList.add('off');document.body.classList.remove('intro','pure');
- try{if(!quick)history.pushState({silk:1},'','#s'+(i+1));}catch(e){}
+ try{if(!quick)history.pushState({silk:1},'');}catch(e){}
  if(!quick){setTimeout(()=>{if(!inGate()&&!reduce)gust(.0035);},650);if(!hinted){hinted=1;setTimeout(()=>{if(!inGate())hint('천을 손끝으로 쓸어 보세요',3000);},1200);}$('open').focus({preventScroll:true});}}
 let hinted=0;
 function toGate(){if(inGate())return;gT=0;old=null;grab=null;pts.clear();pinch=dn=null;awake=0;p.set(rest);q.set(rest);upload();$('note').classList.add('off');$('hint').classList.add('off');
  document.body.classList.add('intro');document.body.classList.remove('pure');gate.classList.remove('off');measure();gate.children[fi+1].focus({preventScroll:true});}
 // 휴대폰의 뒤로 가기로도 대문에 돌아온다
-$('open').onclick=()=>{if(history.state&&history.state.silk){try{history.back();}catch(e){}setTimeout(toGate,250);}else{toGate();try{history.replaceState(null,'','#all');}catch(e){}}};
+$('open').onclick=()=>{if(history.state&&history.state.silk){try{history.back();}catch(e){}setTimeout(toGate,250);}else toGate();};
 addEventListener('popstate',()=>{if(!(history.state&&history.state.silk))toGate();});
 gate.onclick=e=>{const b=e.target.closest('button');if(b&&inGate()){sensors();openSilk(+b.dataset.k);}};
 gate.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ptr=[e.clientX,e.clientY];touched=performance.now();}});
@@ -614,10 +613,11 @@ addEventListener('resize',()=>{size();measure();});
 
 /* ===== 9. 시작 ===== */
 (async()=>{
- const m=/^#s(\d+)$/.exec(location.hash);if(m)fi=Math.min(F.length-1,Math.max(0,m[1]-1));
+ // 언제 열어도 실크장부터: 예전 주소에 남은 천 번호(#s1 등)는 지운다
+ if(!STILL)try{history.replaceState(null,'',location.hash?'#':undefined);}catch(e){}
  const load=async d=>{if(!shape[d]){const P=await unpack(DRAPES[d]);shape[d]={P,t:ftex(N,P)};}};
  try{await load(F[fi].d);await Promise.all(DRAPES.map((_,d)=>load(d)));}catch(e){console.error(e);fail('실크를 펼치지 못했어요. 브라우저를 최신 버전으로 바꾼 뒤 다시 열어 주세요.');return;}
- setRest(shape[F[fi].d].P,false);label();size();measure();if(m)openSilk(fi,true);if(document.fonts)document.fonts.ready.then(measure);
+ setRest(shape[F[fi].d].P,false);label();size();measure();if(document.fonts)document.fonts.ready.then(measure);
  window.__silk={F,go,openSilk,toGate,ge:()=>ge,gateShot(l,tx,ty){li=l;mixL(1);tilt=[tx,ty];ge=gT=0;size();measure();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clear(gl.COLOR_BUFFER_BIT);const a=performance.now();drawGate(1);gl.finish();return performance.now()-a;},shot(i,c,l,tx,ty,z,px,py){fi=i;ci[i]=c||0;li=l||0;old=null;sweep=9;mixL(1);zoom=zoomT=z||1;panT=pan=[px||0,py||0];tilt=[tx||0,ty||0];p.set(rest);size();setRest(shape[F[i].d].P,false);upload();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clear(gl.COLOR_BUFFER_BIT);drawFab(F[i],F[i].c[ci[i]],9,1);return cv.toDataURL('image/jpeg',.86);},
   drag(){grab=null;const w=[0,0],l=[];for(let k=0;k<n2*3;k+=3){const d=Math.hypot(p[k]-w[0],p[k+1]-w[1])/.17;if(d<1){const s=1-d*d;l.push([k,s*s,p[k],p[k+1],p[k+2]]);}}grab={l,x:0,y:0,z:.03};const t0=performance.now();for(let i=0;i<40;i++){grab.x=.2*i/40;grab.y=.12*i/40;step();}const ms=(performance.now()-t0)/40;upload();drawFab(F[fi],F[fi].c[0],9,1);const u=cv.toDataURL('image/jpeg',.86);grab=null;let n=0;awake=1;while(awake&&n<1500){step();n++;}return{ms,n,u};}};
  if(!STILL)requestAnimationFrame(frame);
